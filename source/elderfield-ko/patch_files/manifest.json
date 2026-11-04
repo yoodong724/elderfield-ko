@@ -1,24 +1,24 @@
 {
   "schema_version": "2.0.0",
-  "patch_version": "1.0.3b-26243857-rc3",
-  "release_tag": "v1.0.3b-26243857-rc3",
-  "game_version": "v1.0.3b",
+  "patch_version": "1.0.4b-26440372-rc1",
+  "release_tag": "v1.0.4b-26440372-rc1",
+  "game_version": "v1.0.4b",
   "steam": {
     "app_id": "3195440",
-    "build_id": "26243857",
+    "build_id": "26440372",
     "depot_id": "3195441",
-    "depot_manifest": "3386757079868822320"
+    "depot_manifest": "8055842660255242903"
   },
   "source_hashes": {
     "game_messages.csv": "c4ebb2a1589c68acd20107e24daf07ca0c26a3a76bbe82876f4fe03664efdd3c",
-    "data/System.json": "c3b3ae49f14ae4d38088cba50e2ac40d0d8179c49167df81d78f90fab4ccbabf",
-    "js/plugins.js": "d222a7cde5abce2c762b2349a467b21faece069dc3f21680c6c4e47678653bb8",
+    "data/System.json": "d31ed7f86b69be12d610dab38e0bd4198054569567727c88248eca1fc46940cf",
+    "js/plugins.js": "5489cb120fdfc7906c2b2b8aafc39d04f5662bf35a03efb48b2dd2de9bbb7b25",
     "js/plugins/WTE_OverburdenedDiscardFix.js": "60d4861950a0a09122768ca5b7b5da5bed4e69f99ad5cda48680ba1fcbe36cae",
     "js/plugins/DM_InventorySearch.js": "4666e6855e86f2a632fed37b223b13eb694fbf97a8f3a106d1701661b37f3f6d",
-    "js/plugins/VirtualModLoader_UI.js": "71cacbb6d7aa810c64084a7f56e267cd36cc345815fece7bbe54a0f4d457befd",
-    "js/plugins/WTE_Professions.js": "9f7f782a220264acbffbfee4cdf074003803b1256e10fab78a10b51f61225828"
+    "js/plugins/VirtualModLoader_UI.js": "2bb2e5a8e473b1cc1de01002b71f17afea8e260c3d3181b7661f4b810695e8ac",
+    "js/plugins/WTE_Professions.js": "b3753248ac12feee34eab5aee8f0b2ae0170e2954c6145d7911823414e7a2435"
   },
-  "translated_rows": 16235,
+  "translated_rows": 16239,
   "files": [
     {
       "path": "fonts/NotoSansCJKkr-Regular.otf",
@@ -32,288 +32,288 @@
     },
     {
       "path": "game_messages.csv",
-      "size": 7640566,
-      "sha256": "80723e8d6928a19ad9a69dbbbb6339c1fa7aee26f3737deff35ca8f26025ccdb"
+      "size": 7642069,
+      "sha256": "4806127f6bfde49797320932c1b9b077d2eca047358277643008e88b21e6fc0f"
     },
     {
       "path": "img/pictures/Calendar/SeasonofDeath_ch.png_",
       "size": 40504,
-      "sha256": "f96542778b264935d2d4d3b3ced6277b655f3a5522adb49dafb6c0d88167b9f0"
+      "sha256": "295aa54b6f465942cd00d33a8dc74562c4c9e38aa920f49e133592805e812290"
     },
     {
       "path": "img/pictures/Calendar/SeasonofRebirth_ch.png_",
       "size": 38647,
-      "sha256": "b4829a33949c8422385aec3df65c4bcde6aeb9cecf9554c341f1fe5ba83ec8db"
+      "sha256": "bd1824723c15ad3b146f4f9c36477174ebdc374cb56b94d71099f5c0940e4f5e"
     },
     {
       "path": "img/pictures/Calendar/SeasonoftheHarvest_ch.png_",
       "size": 39244,
-      "sha256": "d12f6627f903ad415fffa2c604761cebac3f202e0ec6ee154dd90ff2250fcd7c"
+      "sha256": "a4732148fc46cfb32e6516171c88d9a68ef44c248391a86f6aed7c19fdd126bd"
     },
     {
       "path": "img/pictures/Calendar/SeasonoftheWitch_ch.png_",
       "size": 37817,
-      "sha256": "c66b91acba0fba27b2ba8866f11af748ffaad95ef867c2726ee7dba8b589dcf6"
+      "sha256": "7d5a8c4c4730a41f2965fdf5db747b5511647406529543a022e73e789ae18bb3"
     },
     {
       "path": "img/pictures/ControlPrompts/ALLPAD/ExtraControls_ALLPAD_ch.png_",
       "size": 20141,
-      "sha256": "b04378ddbaa9a367bdb8b15727216c510eb7118b24a223f722d65d961f45b553"
+      "sha256": "33e563716e50722badfcbdf08b310ce0b88253d59f6ebbcc7073a505a36adf1e"
     },
     {
       "path": "img/pictures/ControlPrompts/ALLPAD/Move_ALLPAD_ch.png_",
       "size": 5174,
-      "sha256": "4efa00a3d418ee497a131e5ca61cef379376aa00eae4ebc353be4d5466492c13"
+      "sha256": "b841bc3090ce9cdd98e95830d508175b2edefe8777c14cc4ea969bd00fa36dac"
     },
     {
       "path": "img/pictures/ControlPrompts/ALLPAD/Turn in Place_ALLPAD_ch.png_",
       "size": 4909,
-      "sha256": "0c3290cf2e7179a70f89e89e6747862ff016d0fe58299d28404fc9f999eadd28"
+      "sha256": "afdb6d718fff8702bd5ae2826a3580bcd34c710150698b4309cdbe107f2c6e00"
     },
     {
       "path": "img/pictures/ControlPrompts/PC/ExtraControls_PC_ch.png_",
       "size": 20521,
-      "sha256": "d7988c2130599a0b75549f41ea224ebf75201adf358972b43c42b2ea481d748a"
+      "sha256": "db82b0008ae6cdae7d12e7ff0be64d4b744492001fc8bfc1f1dcde14bdd6d0fc"
     },
     {
       "path": "img/pictures/ControlPrompts/PC/Interact_PC_ch.png_",
       "size": 6495,
-      "sha256": "29b629e27f8cbfe12d9006c80af1c54caa943d8ca2b986d759b13d10e21ffa46"
+      "sha256": "78a646152c5c1dcde59ca1a47e65a9f588b826642501f8e389147bdb4a0d3e19"
     },
     {
       "path": "img/pictures/ControlPrompts/PC/Menu_PC_ch.png_",
       "size": 6268,
-      "sha256": "a625601d083aab3fba3bdce51b916639c0e1224d22702085d3a88b7adf6a7cd6"
+      "sha256": "0abda96e62078f5ef632c78053c9b742d584237a24947ac5be23e5ec81d983de"
     },
     {
       "path": "img/pictures/ControlPrompts/PC/Move_PC_ch.png_",
       "size": 5127,
-      "sha256": "d09381d63a8021512cb434a411958feb4519678e6e0d9058f6495971cb420e3e"
+      "sha256": "8e26de8ba5f2d6991ea12c87acea11706dd97ce856f79e0348df82b04545d7ad"
     },
     {
       "path": "img/pictures/ControlPrompts/PC/Sprint_PC_ch.png_",
       "size": 5292,
-      "sha256": "0002ecb96d420a6d01df434014d25ed721599eb9b9f76c66124e6f51a800048c"
+      "sha256": "533d38b30622f8144fe3a535d478fc56b9db0880c7e6677efc51a766a894c5a5"
     },
     {
       "path": "img/pictures/ControlPrompts/PC/Turn in Place_PC_ch.png_",
       "size": 5227,
-      "sha256": "89a479c62ad3e4a3ee410f4f66969a92642374c4c52a8a99b1610a3527b70f49"
+      "sha256": "e5fa9954bb714a205bac657f65714b4f181067c51b11262c0095219090ea3602"
     },
     {
       "path": "img/pictures/ControlPrompts/PS/Interact_PS_ch.png_",
       "size": 5973,
-      "sha256": "cbbc223fc28c273b600978e13fa717eca07ce0bcdaed3e5abf7a5e280945819c"
+      "sha256": "e01143c73b41a76d8b08b821e68e52a6fff59238b67eface257cf33372c88f90"
     },
     {
       "path": "img/pictures/ControlPrompts/PS/Menu_PS_ch.png_",
       "size": 6595,
-      "sha256": "33b55c295be08dbc62b4ecb785204db51a0e791fb0fa1bb503d0f4c5687cc449"
+      "sha256": "4f897a11aa6d1dbd9701faf6cff153e62640277cad1b8541ca0916ce9e00fda5"
     },
     {
       "path": "img/pictures/ControlPrompts/PS/Sprint_PS_ch.png_",
       "size": 5417,
-      "sha256": "63018d3a80430cc145545a6961b71d499f8a5c9ddccd06b433b1cba8d9b1fd72"
+      "sha256": "0b67623222607c3234db806db7f0b136785fea15e5491fe40024ebdf34a44d5a"
     },
     {
       "path": "img/pictures/ControlPrompts/SW/Interact_SW_ch.png_",
       "size": 5930,
-      "sha256": "af53162236d5df9ff5ad6836da80e82704ee2fd9ca917b4ad422352f029e639a"
+      "sha256": "4542bc1aa598052874f6cbc14280cf042115ab430538fe8cd239a3dcc94578c7"
     },
     {
       "path": "img/pictures/ControlPrompts/SW/Menu_SW_ch.png_",
       "size": 5520,
-      "sha256": "447ee6a2362c6d6807261485225218abd31e4eebaef3da6455aae78540a82810"
+      "sha256": "8daa4cf09d9f32a0264a26575ff6ee8729a5f09cb7f2e0e605ddac357f4433ee"
     },
     {
       "path": "img/pictures/ControlPrompts/SW/Sprint_SW_ch.png_",
       "size": 5278,
-      "sha256": "6290966348aa12345e9719022df3407c54e896ade810365ed6290251fb6e864f"
+      "sha256": "cda7f4de31144b77066e1547bd8ecb994383ca0c84dfc049e90a8c7b63c0856d"
     },
     {
       "path": "img/pictures/ControlPrompts/XBOX/Interact_XBOX_ch.png_",
       "size": 5901,
-      "sha256": "114ec00505a37757871cbcc18769119d1e8c24fc398c25635a79e47eb7ddf6d8"
+      "sha256": "d1b1d33a0cc81418671c16a90f54cae8ef305c08dd2b27c70f71b6d7e5e7a07c"
     },
     {
       "path": "img/pictures/ControlPrompts/XBOX/Menu_XBOX_ch.png_",
       "size": 5521,
-      "sha256": "254ef226a965164911f93cecf6833a4ff18d973abc11cda0acf6ef5ce59aae79"
+      "sha256": "cab25e29b2ea5b515e2f954dee5fb8f94cd1b307ca1bba2c28e66f5e8f386bbd"
     },
     {
       "path": "img/pictures/ControlPrompts/XBOX/Sprint_XBOX_ch.png_",
       "size": 5239,
-      "sha256": "b275f33b93c712aeedbded1085959c8c057da9dae63632457a7d107339d1656a"
+      "sha256": "b1cc062765d208a082ce7d4c2a9c3fa5e2e22eeab11b1f39b39db64a5335507c"
     },
     {
       "path": "img/pictures/CustScene/are_ch.png_",
       "size": 3768,
-      "sha256": "5e6f420ce8594f18e09784ccf9f9cc91550b48d74f1b75057996b230a3a05d85"
+      "sha256": "0e09a73b6a4b47f995db00c8f1fa52e0a3a02b09011724b13a4cacaf151276b3"
     },
     {
       "path": "img/pictures/CustScene/who_ch.png_",
       "size": 3988,
-      "sha256": "6c67eb8efdac783bda343d484aa9ebaac8f83a23f9adc457e401c7368f5d9506"
+      "sha256": "0f99731d35f6034b999dd04c14b91b336f6d76c39791929280f918870e132a8f"
     },
     {
       "path": "img/pictures/CustScene/you_ch.png_",
       "size": 3932,
-      "sha256": "7cf85c71b0c766e6673533be24072bb9463c94a9bb37e7f4a1f4328f12da0a38"
+      "sha256": "1d96eaf7d6b5ad00cd8b0360c0eb884df7d3960509070be73ce31a42aece04af"
     },
     {
       "path": "img/pictures/LoadingFarm_ch.png_",
       "size": 4021,
-      "sha256": "1c0bc9c8253e7100bbc5f9f9240d7e696c7ba6e98b26f83449724ff9fd52ea80"
+      "sha256": "070267e6c30a48774a8a95422b7f2c938aa515c7c7f2e91da1b4bc857eada823"
     },
     {
       "path": "img/pictures/LoadingLarge_ch.png_",
       "size": 4687,
-      "sha256": "dbd118a712fca9d7174867b2b607f40060c7c719d0c4d23f75f13fba0e72d8d1"
+      "sha256": "5610b16cd2f2f9cfd3ba83ee6e6591e0e93e7f563ec01d04e928357986e6a327"
     },
     {
       "path": "img/pictures/Luck_Lucky_ch.png_",
       "size": 739,
-      "sha256": "c15dc1852d039d3c081ccaa8aad7b2bfa99accf0773e5f91e8370a48904c7f67"
+      "sha256": "31858255811d756e16c821e5828396b373501d9037ef34db1e9ea69b246b38f2"
     },
     {
       "path": "img/pictures/Luck_Neutral_ch.png_",
       "size": 486,
-      "sha256": "db8fa8492c62b7acde6f05de53241db422e900133ad9d28c9a7900274410fe09"
+      "sha256": "a71d10f5dd72e7d495311461927b253c9637d6e5ee21bb732bf2d3367d57549c"
     },
     {
       "path": "img/pictures/Luck_Unlucky_ch.png_",
       "size": 564,
-      "sha256": "ec266137e57f275b9509e6ff2a100a2e29eef0d70975ea0a0ce9d51ccd336fb2"
+      "sha256": "667a3137d3c657bde96214248ef075966d3324ecfa1ba238730229d55e3aab58"
     },
     {
       "path": "img/pictures/Radio/3_ch.png_",
       "size": 229164,
-      "sha256": "1183fa7831c8da80d0010c040347e7ec11799954499530c34916a412b62ed76b"
+      "sha256": "c735fef6392eb0275230758ababd686485845a7bf971561743e7a74b1c98ab0c"
     },
     {
       "path": "img/pictures/Seasons/Banner0_ch.png_",
       "size": 70043,
-      "sha256": "a4ac0501a45b2f7ded34fa6823e8233b6e36d919e124ebc60ee717e3fc12086d"
+      "sha256": "b19dc77d350fa8585d7c6589d4a38f5b3a695a0f043c7e860c9e15533df87199"
     },
     {
       "path": "img/pictures/Seasons/Banner1_ch.png_",
       "size": 67806,
-      "sha256": "82232413d251b2e5ef9b80a3e3fa6bd0e5aa1cfe154f1a14ca3fdc5e3ec7f8ca"
+      "sha256": "3df8b868897b0e0e4cd44f2fe93a96aaa8de4dc7c2a8088b0edbebec57c57843"
     },
     {
       "path": "img/pictures/Seasons/Banner2_ch.png_",
       "size": 64617,
-      "sha256": "2b040a834bda7d54a8cad11a1370ca831f1d7fe619104f4072dfc2408bcd8cc2"
+      "sha256": "b7af1e67b49cc6b34e4701e3ea25dde634c1afae35460d9b112828d873d3ae07"
     },
     {
       "path": "img/pictures/Seasons/Banner3_ch.png_",
       "size": 70584,
-      "sha256": "37b0809aae0eea9e12842d0935b2b0d52026fd0fee5b28cd603f5f467aa8e9dd"
+      "sha256": "3e1e1e1a7987f009da22578af38c13161eacbe46484405a803c6abb5c683b661"
     },
     {
       "path": "img/pictures/Signs/watch1_ch.png_",
       "size": 6007,
-      "sha256": "8c9e035e17a2fc94b293508a3c3d95d7202efbd8c50bb5e62ea925261c129b37"
+      "sha256": "4a8d16fd2416dea0bf4eab9a18f131305c5bb2f7e09b71741aefcf838e219ece"
     },
     {
       "path": "img/pictures/Signs/watch2_ch.png_",
       "size": 14328,
-      "sha256": "94fb1145eea04773d26fa99b4a7c289f780155e570668ad56c9e5c957f329d94"
+      "sha256": "7f57e27236b6e20f17af7b64b6c5454f9f44f7911081604df54d104865fa9b14"
     },
     {
       "path": "img/pictures/Signs/watch3_ch.png_",
       "size": 15630,
-      "sha256": "79d99fb138ab6a65fc5418ba5f9d16c56113f9d77b721cea28083d844eb4d890"
+      "sha256": "9f4671e754a55fbf1ddabaffc18848884630db1c15e5255344297049f270f1e9"
     },
     {
       "path": "img/pictures/Signs/watch4_ch.png_",
       "size": 4634,
-      "sha256": "cc382ed7179fcb3327f3f5d2fd429069d157b3a96c09593c2cabd271d9dbe77a"
+      "sha256": "9e4a20ca14fa2433a8dd4cb633d6090aee3f5561aa0bb6ca4c11cb9407916b37"
     },
     {
       "path": "img/pictures/Tutorial Images/combat8_ch.png_",
       "size": 203930,
-      "sha256": "a7b86f36ed3f5fed4da45b158e8f9bf16c49057c48d8df53078cecb97e7e42b2"
+      "sha256": "1b6ba5a6c4338f86a2f595b1ce38a2c74731e5885b7e78ea922203c93f5a2d03"
     },
     {
       "path": "img/pictures/Tutorial/combat1_ch.png_",
       "size": 203650,
-      "sha256": "5f27437938addffed90ec9b2792b897b2d862d60067cffaba8a7ced0be41f304"
+      "sha256": "0ad587b29cd663ecfbb1b599772240897a1d2ba014966e2161de68c9410abd77"
     },
     {
       "path": "img/pictures/Tutorial/combat7_ch.png_",
       "size": 161089,
-      "sha256": "202bb91ca9906dbd76577bb3bd03b382ec728bcccb7a30707675c115d6ac6948"
+      "sha256": "3fb8c06df0c232b5096dcbafcfbc642607da140f91f9d6bbad562387929aa8a6"
     },
     {
       "path": "img/pictures/Tutorial/combat8_ch.png_",
       "size": 203930,
-      "sha256": "a7b86f36ed3f5fed4da45b158e8f9bf16c49057c48d8df53078cecb97e7e42b2"
+      "sha256": "1b6ba5a6c4338f86a2f595b1ce38a2c74731e5885b7e78ea922203c93f5a2d03"
     },
     {
       "path": "img/pictures/UpdatingCrops_ch.png_",
       "size": 7235,
-      "sha256": "0d630d5a6783e72a4f8398461f98386f1d729cecdf0e07fb388f6ee638ce3016"
+      "sha256": "48c129157bb553f7ff5ca49c3b4927172aef10ab24a7d41799596df825d83715"
     },
     {
       "path": "img/pictures/hweenDice/TREAT_ch.png_",
       "size": 709,
-      "sha256": "2e95a8b411323465980392ac1dbb570e2d60416419b2dc235d905875d2eb92ff"
+      "sha256": "88b1e00b14476f60997d676fca8ab48c15d5aa7f35fb9069e39981ced8081b99"
     },
     {
       "path": "img/pictures/hweenDice/TRICK_ch.png_",
       "size": 728,
-      "sha256": "8c4b46148bf88e8514bb873ba615109be10b3e425a8be6d985a101ee64908e19"
+      "sha256": "4871b837cd19be1ec0cc47c1375def195b06dd8c4db173ea45424c842abe04b5"
     },
     {
       "path": "img/pictures/map_ch.png_",
       "size": 934462,
-      "sha256": "3d8fdb74237ce23a33ff19a15bbfec6a3e038b7ca874291e2047f409fc072c44"
+      "sha256": "9e5d2bae5cf4540433568814533b9e9b3412f4cfcab8e170112eb37ec6c5909e"
     },
     {
       "path": "img/pictures/relationship bar/decrease_ch.png_",
       "size": 1279,
-      "sha256": "204dbd76ff417b1d33b19cddc2fd13293a319a3e290a0c77dd2923fb113d21cf"
+      "sha256": "64e08ffe74ef4e161ad11daf945e5704c68b23766f5c2117348ece4cbfec175f"
     },
     {
       "path": "img/pictures/relationship bar/increased_ch.png_",
       "size": 1273,
-      "sha256": "7cbfb1a061d0c7706371cd12a96dcc082a7e27832c710fec178f1859bb115950"
+      "sha256": "b5c78e15dfd69e1fb3f3fc987f1e361a39d13f558a46325fca7fbfe2328a7ce2"
     },
     {
       "path": "img/system/GameOver_ch.png_",
       "size": 454886,
-      "sha256": "54e76accb348703d795aab7d9174dbe6cbb7cfc13337a809b3769ab49902052f"
+      "sha256": "4570719cf462d637716c1046b94e37942ba6fd497874303371b3e2fa4aa2bd19"
     },
     {
       "path": "img/titles2/Command_0_ch.png_",
       "size": 1715,
-      "sha256": "d60d4767f96d71ea5397707006c9f0de5eccbf1235fb3d6e1ac50ef1cc4f42d9"
+      "sha256": "8e0531eaac96a655b4071d78c80a6ef54f4dc378d65b49278b815147e194ca60"
     },
     {
       "path": "img/titles2/Command_1_ch.png_",
       "size": 1676,
-      "sha256": "3ec7a93cbdfe4c699ba6a517aece6c62fb8ccb450c33fecf86f8931383d2fb77"
+      "sha256": "1d0ee720e7f2522bc7ac261bcb4387f8c28f5c69482fe22bacbb18de767cd39a"
     },
     {
       "path": "img/titles2/Command_2_ch.png_",
       "size": 1422,
-      "sha256": "db39adea456e7f59bb25a57856d025530acf10448721e076a125a3ca09919276"
+      "sha256": "4a157a77eaf50b001c913b10eb47859af7279ed2ffb638c4988457cbc1e02497"
     },
     {
       "path": "img/titles2/Command_3_ch.png_",
       "size": 1702,
-      "sha256": "524e6f7d6947874e96bf84040c6bfa3935553126628b953ab60e6f6999c67e1d"
+      "sha256": "41d2ac717209bd9f340fce8ab7d2decf1dd772b0ad30f1821319c42f4b6ba511"
     },
     {
       "path": "img/titles2/Command_6_ch.png_",
       "size": 2309,
-      "sha256": "51c4160813989d17986bb02ad07a437edd9bdcf7021b08785516e4155590c0c8"
+      "sha256": "dd15321180210f0708093b4a381f937763fc56b5a131702389c4f22c68217dd9"
     },
     {
       "path": "js/plugins.js",
-      "size": 6545170,
-      "sha256": "ba48a1dd8c58c7c41673bfcd34114f137bfd8df4c2b965895bd6a92103eb3369"
+      "size": 6557844,
+      "sha256": "92959895f7434ce1b768e79812be23f2c74add61f126a443086f4c280d13e3b2"
     },
     {
       "path": "js/plugins/DM_InventorySearch.js",
@@ -322,8 +322,8 @@
     },
     {
       "path": "js/plugins/VirtualModLoader_UI.js",
-      "size": 32721,
-      "sha256": "19c122ebeb342c89c5727172e7ba6a6ae6c3ed98640c94fecc4be955c00fbe23"
+      "size": 32042,
+      "sha256": "af786d4e71e9faf89e36ef41232a55cbd65d76382f1692da5acc643d4b01f09e"
     },
     {
       "path": "js/plugins/WTE_KoreanSearchInput.js",

@@ -1,6 +1,6 @@
 /*:
  * @target MZ
- * @plugindesc Adds a Mod List scene to view installed mods with smooth scroll and word wrap.
+ * @plugindesc [v2.1] Adds a Mod List scene to view installed mods with smooth scroll and word wrap.
  * @author Chris Cote
  * 
  * @param EmptyListText
@@ -15,6 +15,8 @@
  */
 
 (() => {
+    "use strict";
+
     const pluginName = "VirtualModLoader_UI";
     const parameters = PluginManager.parameters(pluginName);
     const emptyListText = parameters['EmptyListText'] || "No Mods";
@@ -58,13 +60,6 @@
     const path = require('path');
     const baseDir = process.cwd();
 
-    // Helper to completely prevent invisible JSON BOM crashes
-    const readJsonSafe = (filePath) => {
-        let raw = fs.readFileSync(filePath, 'utf8');
-        if (raw.charCodeAt(0) === 0xFEFF) raw = raw.slice(1);
-        return JSON.parse(raw);
-    };
-
     // ========================================================================
     // GLOBAL REGISTRY: Native Config API & JSON Data Manager
     // ========================================================================
@@ -80,51 +75,40 @@
         return null;
     };
 
-    window.ModLoaderUI.setConfig = function(modFolder, symbol, value, requiresMapRefresh) {
+    window.ModLoaderUI.setConfig = function(modFolder, symbol, value, hasFileSwaps) {
         const mc = this.modConfigs[modFolder];
         if (mc) {
             mc.values[symbol] = value;
             const savePath = path.join(baseDir, 'mods', modFolder, 'user_config.json');
             fs.writeFileSync(savePath, JSON.stringify(mc.values, null, 2), 'utf8');
             
-            // Trigger dynamic file swapping instantly without rebooting
-            if (window.VirtualModLoader && typeof window.VirtualModLoader.refreshFileSwaps === 'function') {
-                window.VirtualModLoader.refreshFileSwaps();
-            }
-
-            // Queue a seamless map refresh for when the player exits the menu!
-            // Fade Type 2 = Instant transition (no black/white fade)
-            if (requiresMapRefresh && typeof $gamePlayer !== 'undefined' && $gamePlayer && $gameMap && $gameMap.mapId() > 0) {
-                $gamePlayer.reserveTransfer($gameMap.mapId(), $gamePlayer.x, $gamePlayer.y, $gamePlayer.direction(), 2);
+            if (hasFileSwaps && window.VirtualModLoader && typeof window.VirtualModLoader.refreshFileSwaps === 'function') {
+                const swapResult = window.VirtualModLoader.refreshFileSwaps();
+                if (
+                    swapResult &&
+                    swapResult.dataSwapped &&
+                    typeof $gamePlayer !== 'undefined' &&
+                    $gamePlayer &&
+                    $gameMap &&
+                    $gameMap.mapId() > 0
+                ) {
+                    $gamePlayer.reserveTransfer($gameMap.mapId(), $gamePlayer.x, $gamePlayer.y, $gamePlayer.direction(), 2);
+                }
             }
         }
     };
 
-    // Load JSON configurations immediately at boot
-    const modsDir = path.join(baseDir, 'mods');
-    if (fs.existsSync(modsDir)) {
-        const folders = fs.readdirSync(modsDir).filter(f => fs.statSync(path.join(modsDir, f)).isDirectory() && !f.startsWith('!'));
-        for (const folder of folders) {
-            const configPath = path.join(modsDir, folder, 'config.json');
-            const userConfigPath = path.join(modsDir, folder, 'user_config.json');
-            let defs = [];
-            let values = {};
-            
-            if (fs.existsSync(configPath)) {
-                try { defs = readJsonSafe(configPath); } catch(e){}
-            }
-            if (fs.existsSync(userConfigPath)) {
-                try { values = readJsonSafe(userConfigPath); } catch(e){}
-            }
-            
-            if (defs.length > 0) {
-                // Initialize default values for missing user_configs
-                for (const def of defs) {
-                    if (!values.hasOwnProperty(def.symbol)) {
-                        values[def.symbol] = def.default;
-                    }
-                }
-                window.ModLoaderUI.modConfigs[folder] = { defs: defs, values: values };
+    // Populate ModLoaderUI.modConfigs directly from VirtualModLoader's pre-indexed memory
+    // (0 extra disk reads at boot; completely skipped if no mods are active)
+    if (window.VirtualModLoader && typeof window.VirtualModLoader._getActiveMods === 'function') {
+        const preloadedMods = window.VirtualModLoader._getActiveMods();
+        for (let i = 0; i < preloadedMods.length; i++) {
+            const mod = preloadedMods[i];
+            if (mod.configDefs && mod.configDefs.length > 0) {
+                window.ModLoaderUI.modConfigs[mod.folder] = {
+                    defs: mod.configDefs,
+                    values: mod.configValues
+                };
             }
         }
     }
@@ -144,34 +128,24 @@
 
         loadModData() {
             this._mods = [];
-            const modsDir = path.join(baseDir, 'mods');
 
-            if (fs.existsSync(modsDir)) {
-                const folders = fs.readdirSync(modsDir).filter(f => {
-                    return fs.statSync(path.join(modsDir, f)).isDirectory() && !f.startsWith('!');
-                });
-
-                for (const folder of folders) {
-                    const jsonPath = path.join(modsDir, folder, 'mod.json');
-                    if (fs.existsSync(jsonPath)) {
-                        try {
-                            const data = readJsonSafe(jsonPath);
-                            this._mods.push({
-                                folderName: folder,
-                                name: data.name || folder,
-                                author: data.author || "Unknown",
-                                gameversion: data.gameversion || "Unknown",
-                                modversion: data.modversion || data.version || "1.0.0",
-                                languages: data.languages || "",
-                                description: data.description || "No description provided.",
-                                priority: data.priority || 0
-                            });
-                            modDefaultFields.set(this._mods[this._mods.length - 1],
-                                new Set(["author", "gameversion", "description"].filter(field => !data[field])));
-                        } catch (e) {
-                            console.error(`[Mod UI] Failed to parse mod.json in ${folder}`);
-                        }
-                    }
+            if (window.VirtualModLoader && typeof window.VirtualModLoader._getActiveMods === 'function') {
+                const preloadedMods = window.VirtualModLoader._getActiveMods();
+                for (let i = 0; i < preloadedMods.length; i++) {
+                    const mod = preloadedMods[i];
+                    const data = mod.info || {};
+                    this._mods.push({
+                        folderName: mod.folder,
+                        name: data.name || mod.folder,
+                        author: data.author || "Unknown",
+                        gameversion: data.gameversion || "Unknown",
+                        modversion: data.modversion || data.version || "1.0.0",
+                        languages: data.languages || "",
+                        description: data.description || "No description provided.",
+                        priority: mod.priority || 0
+                    });
+                    modDefaultFields.set(this._mods[this._mods.length - 1],
+                        new Set(["author", "gameversion", "description"].filter(field => !data[field])));
                 }
 
                 this._mods.sort((a, b) => {
@@ -253,7 +227,6 @@
         }
 
         updateTouchConfigTrigger() {
-            // Only fire if the mod list is active (meaning the config window isn't already open)
             if (!this._listWindow || !this._listWindow.active || !this._detailsWindow) return;
             
             if (TouchInput.isTriggered()) {
@@ -261,20 +234,17 @@
                 const y = TouchInput.y;
                 const details = this._detailsWindow;
                 
-                // If the player clicks anywhere inside the large info panel on the right
                 if (x >= details.x && x <= details.x + details.width &&
                     y >= details.y && y <= details.y + details.height) {
                     
-                    const mod = this._listWindow._mods[this._listWindow.index()];
+                    const mod = this._listWindow._mods ? this._listWindow._mods[this._listWindow.index()] : null;
                     if (mod) {
                         const mc = window.ModLoaderUI.modConfigs[mod.folderName];
                         const hasJsonConfig = mc && mc.defs && mc.defs.length > 0;
                         const hasJsConfig = window.ModLoaderUI.configs[mod.folderName];
                         
-                        // We ONLY open the config window if the mod actually has one, 
-                        // to prevent buzzing the player if they were just trying to drag-scroll.
                         if (hasJsonConfig || hasJsConfig) {
-                            TouchInput.clear(); // Consume the input
+                            TouchInput.clear();
                             this.onModOk();
                         }
                     }
@@ -304,12 +274,20 @@
         }
 
         onModOk() {
-            const mod = this._listWindow._mods[this._listWindow.index()];
+            const mod = this._listWindow && this._listWindow._mods
+                ? this._listWindow._mods[this._listWindow.index()]
+                : null;
+            if (!mod || !mod.folderName) {
+                SoundManager.playBuzzer();
+                if (this._listWindow) this._listWindow.activate();
+                return;
+            }
+
             const mc = window.ModLoaderUI.modConfigs[mod.folderName];
             const hasJsonConfig = mc && mc.defs && mc.defs.length > 0;
             const hasJsConfig = window.ModLoaderUI.configs[mod.folderName];
             
-            if (mod && (hasJsonConfig || hasJsConfig)) {
+            if (hasJsonConfig || hasJsConfig) {
                 SoundManager.playOk();
                 this._configWindow.setMod(mod);
                 this._configWindow.show();
@@ -330,7 +308,11 @@
         }
 
         onConfigOk() {
-            const mod = this._configWindow._mod;
+            const mod = this._configWindow ? this._configWindow._mod : null;
+            if (!mod || !mod.folderName) {
+                if (this._configWindow) this._configWindow.activate();
+                return;
+            }
             const symbol = this._configWindow.currentSymbol();
             
             const mc = window.ModLoaderUI.modConfigs[mod.folderName];
@@ -366,8 +348,8 @@
                             if (val >= def.options.length) val = 0;
                         }
                         
-                        const requiresRefresh = def.fileSwaps && Array.isArray(def.fileSwaps) && def.fileSwaps.length > 0;
-                        window.ModLoaderUI.setConfig(mod.folderName, symbol, val, requiresRefresh);
+                        const hasFileSwaps = Boolean(def.fileSwaps && Array.isArray(def.fileSwaps) && def.fileSwaps.length > 0);
+                        window.ModLoaderUI.setConfig(mod.folderName, symbol, val, hasFileSwaps);
                         
                         this._configWindow.refresh();
                         SoundManager.playCursor();
@@ -404,7 +386,7 @@
         cursorPageup() {}
 
         setMods(mods) {
-            this._mods = mods;
+            this._mods = mods || [];
             this.refresh();
         }
 
@@ -422,12 +404,16 @@
             this.resetTextColor();
             
             if (this._mods.length === 0) {
+                this.changePaintOpacity(false);
                 this.drawText(emptyListText, rect.x, rect.y, rect.width, "center");
+                this.changePaintOpacity(true);
                 return;
             }
 
             const mod = this._mods[index];
-            modLiteralDraw.call(this, mod.name, rect.x, rect.y, rect.width, "left");
+            if (mod) {
+                modLiteralDraw.call(this, mod.name, rect.x, rect.y, rect.width, "left");
+            }
         }
 
         select(index) {
@@ -437,14 +423,14 @@
 
         updateDetails() {
             if (this._detailsWindow) {
-                if (this._mods.length === 0) {
+                if (!this._mods || this._mods.length === 0) {
                     this._detailsWindow.setMod(null);
                 } else {
-                    this._detailsWindow.setMod(this._mods[this.index()]);
+                    this._detailsWindow.setMod(this._mods[this.index()] || null);
                 }
             }
         }
-    }
+    };
 
     // ========================================================================
     // WINDOW: Window_ModConfig (Interactive Options)
@@ -467,7 +453,7 @@
         }
 
         makeCommandList() {
-            if (!this._mod) return;
+            if (!this._mod || !this._mod.folderName) return;
             
             const isGameActive = $gameMap && $gameMap.mapId() > 0;
             
@@ -510,6 +496,7 @@
 
         cursorRight(wrap) {
             const mod = this._mod;
+            if (!mod || !mod.folderName) return;
             const symbol = this.currentSymbol();
             
             const mc = window.ModLoaderUI.modConfigs[mod.folderName];
@@ -533,8 +520,8 @@
                                 if (val >= def.options.length) val = 0;
                             }
                             
-                            const requiresRefresh = def.fileSwaps && Array.isArray(def.fileSwaps) && def.fileSwaps.length > 0;
-                            window.ModLoaderUI.setConfig(mod.folderName, symbol, val, requiresRefresh);
+                            const hasFileSwaps = Boolean(def.fileSwaps && Array.isArray(def.fileSwaps) && def.fileSwaps.length > 0);
+                            window.ModLoaderUI.setConfig(mod.folderName, symbol, val, hasFileSwaps);
                             
                             this.refresh();
                             SoundManager.playCursor();
@@ -556,6 +543,7 @@
 
         cursorLeft(wrap) {
             const mod = this._mod;
+            if (!mod || !mod.folderName) return;
             const symbol = this.currentSymbol();
             
             const mc = window.ModLoaderUI.modConfigs[mod.folderName];
@@ -579,8 +567,8 @@
                                 if (val < 0) val = def.options.length - 1;
                             }
                             
-                            const requiresRefresh = def.fileSwaps && Array.isArray(def.fileSwaps) && def.fileSwaps.length > 0;
-                            window.ModLoaderUI.setConfig(mod.folderName, symbol, val, requiresRefresh);
+                            const hasFileSwaps = Boolean(def.fileSwaps && Array.isArray(def.fileSwaps) && def.fileSwaps.length > 0);
+                            window.ModLoaderUI.setConfig(mod.folderName, symbol, val, hasFileSwaps);
                             
                             this.refresh();
                             SoundManager.playCursor();
@@ -599,7 +587,7 @@
             
             if (!handledNatively) super.cursorLeft(wrap);
         }
-    }
+    };
 
     // ========================================================================
     // WINDOW: Window_ModDetails
@@ -663,22 +651,31 @@
         }
 
         refresh() {
-            if (this.contents) {
-                this.contents.destroy();
-            }
-            
-            this.contents = new Bitmap(this.contentsWidth(), 3000); 
-            this.resetFontSettings();
-            this.contents.clear();
-            this._neededHeight = 0;
-            
             if (!this._mod) {
+                if (this.contents) this.contents.destroy();
+                this.contents = new Bitmap(this.contentsWidth(), Math.max(1, this.innerHeight));
+                this.resetFontSettings();
+                this._neededHeight = 0;
                 this.resetTextColor();
                 modLiteralDrawEx.call(this, modFixedText(emptyDetailsText), 0, 0, this.contentsWidth());
                 return;
             }
 
             const lineHeight = this.lineHeight();
+            const wrappedLines = this.computeWrappedLines(modValue(this._mod, "description"), this.contentsWidth());
+            const estimatedHeight = Math.max(
+                this.innerHeight,
+                (10 + wrappedLines.length) * lineHeight
+            );
+
+            if (this.contents) {
+                this.contents.destroy();
+            }
+            this.contents = new Bitmap(this.contentsWidth(), Math.min(3000, estimatedHeight));
+            this.resetFontSettings();
+            this.contents.clear();
+            this._neededHeight = 0;
+
             let currentY = 0;
 
             const drawModData = (label, value) => {
@@ -721,51 +718,44 @@
             this.resetTextColor();
             currentY += lineHeight;
             
-            currentY = this.drawWrappedText(modValue(this._mod, "description"), 0, currentY, this.contentsWidth());
+            for (let i = 0; i < wrappedLines.length; i++) {
+                modLiteralDrawEx.call(this, wrappedLines[i], 0, currentY);
+                currentY += lineHeight;
+            }
             
             this._neededHeight = currentY;
         }
 
-        drawWrappedText(text, x, y, maxWidth) {
-            if (!text) return y;
-            
-            const words = text.split(/([ \n])/); 
+        computeWrappedLines(text, maxWidth) {
+            if (!text) return [];
+            const words = text.split(/([ \n])/);
+            const lines = [];
             let currentLine = "";
-            let currentY = y;
-            
+
             for (let i = 0; i < words.length; i++) {
                 const word = words[i];
-                
                 if (word === '\n') {
-                    modLiteralDrawEx.call(this, currentLine, x, currentY);
-                    currentY += this.lineHeight();
+                    lines.push(currentLine);
                     currentLine = "";
                     continue;
                 }
-                
                 if (word === ' ') {
                     currentLine += word;
                     continue;
                 }
-                
                 const testLine = currentLine + word;
                 const measureLine = testLine.replace(/\x1b[a-zA-Z]+\[\d+\]/gi, "").replace(/\x1b[a-zA-Z]+/gi, "");
-                
                 if (modLiteralWidth.call(this, testLine) > maxWidth && currentLine !== "") {
-                    modLiteralDrawEx.call(this, currentLine, x, currentY);
-                    currentY += this.lineHeight();
-                    currentLine = word; 
+                    lines.push(currentLine);
+                    currentLine = word;
                 } else {
                     currentLine = testLine;
                 }
             }
-            
             if (currentLine !== "") {
-                modLiteralDrawEx.call(this, currentLine, x, currentY);
-                currentY += this.lineHeight();
+                lines.push(currentLine);
             }
-            
-            return currentY;
+            return lines;
         }
-    }
+    };
 })();
