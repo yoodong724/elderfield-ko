@@ -4,7 +4,7 @@ setlocal EnableExtensions DisableDelayedExpansion
 cd /d "%~dp0"
 set "GAME_DIR=%~dp0.."
 set "PATCH_DIR=%~dp0patch_files"
-set "BACKUP_DIR=%~dp0backup-build-26440372"
+set "BACKUP_DIR=%~dp0backup-build-26476930"
 
 if not exist "%GAME_DIR%\Game.exe" goto wrong_folder
 if not exist "%GAME_DIR%\game_messages.csv" goto wrong_folder
@@ -12,8 +12,8 @@ if not exist "%GAME_DIR%\data\System.json" goto wrong_folder
 if not exist "%GAME_DIR%\js\plugins.js" goto wrong_folder
 
 if exist "%BACKUP_DIR%" if not exist "%BACKUP_DIR%\.ready" (
-  echo [오류] 불완전한 Build 26440372 백업 폴더가 있습니다.
-  echo elderfield-ko\backup-build-26440372 폴더를 확인해 주세요.
+  echo [오류] 불완전한 Build 26476930 백업 폴더가 있습니다.
+  echo elderfield-ko\backup-build-26476930 폴더를 확인해 주세요.
   pause
   exit /b 1
 )
@@ -109,7 +109,7 @@ pause
 exit /b 1
 
 :unsupported_build
-echo [오류] 이 패치는 Steam Build 26440372 전용입니다.
+echo [오류] 이 패치는 Steam Build 26476930 전용입니다.
 echo Steam에서 게임 파일을 최신 상태로 복구한 뒤 다시 시도해 주세요.
 pause
 exit /b 1
@@ -121,15 +121,15 @@ if exist "%BACKUP_DIR%\.ready" (
 ) else (
   call :verify_hash "%GAME_DIR%\js\plugins\VirtualModLoader_UI.js" "2bb2e5a8e473b1cc1de01002b71f17afea8e260c3d3181b7661f4b810695e8ac" || exit /b 1
 )
-call :verify_hash "%GAME_DIR%\data\System.json" "d31ed7f86b69be12d610dab38e0bd4198054569567727c88248eca1fc46940cf" || exit /b 1
+call :verify_hash "%GAME_DIR%\data\System.json" "595b1aab710a8cd3037caf647fcf15892c2a0de67016528ea4ad7e3255be9153" || exit /b 1
 if exist "%BACKUP_DIR%\.ready" (
   call :verify_hash "%BACKUP_DIR%\game_messages.csv" "c4ebb2a1589c68acd20107e24daf07ca0c26a3a76bbe82876f4fe03664efdd3c" || exit /b 1
-  call :verify_hash "%BACKUP_DIR%\js\plugins.js" "5489cb120fdfc7906c2b2b8aafc39d04f5662bf35a03efb48b2dd2de9bbb7b25" || exit /b 1
+  call :verify_hash "%BACKUP_DIR%\js\plugins.js" "1b7b4e9409e9e5797b61abb60171677981f77eba39531141dcf5600aac50d150" || exit /b 1
   call :verify_hash "%BACKUP_DIR%\js\plugins\WTE_OverburdenedDiscardFix.js" "60d4861950a0a09122768ca5b7b5da5bed4e69f99ad5cda48680ba1fcbe36cae" || exit /b 1
   call :verify_hash "%BACKUP_DIR%\js\plugins\DM_InventorySearch.js" "4666e6855e86f2a632fed37b223b13eb694fbf97a8f3a106d1701661b37f3f6d" || exit /b 1
 ) else (
   call :verify_hash "%GAME_DIR%\game_messages.csv" "c4ebb2a1589c68acd20107e24daf07ca0c26a3a76bbe82876f4fe03664efdd3c" || exit /b 1
-  call :verify_hash "%GAME_DIR%\js\plugins.js" "5489cb120fdfc7906c2b2b8aafc39d04f5662bf35a03efb48b2dd2de9bbb7b25" || exit /b 1
+  call :verify_hash "%GAME_DIR%\js\plugins.js" "1b7b4e9409e9e5797b61abb60171677981f77eba39531141dcf5600aac50d150" || exit /b 1
   call :verify_hash "%GAME_DIR%\js\plugins\WTE_OverburdenedDiscardFix.js" "60d4861950a0a09122768ca5b7b5da5bed4e69f99ad5cda48680ba1fcbe36cae" || exit /b 1
   call :verify_hash "%GAME_DIR%\js\plugins\DM_InventorySearch.js" "4666e6855e86f2a632fed37b223b13eb694fbf97a8f3a106d1701661b37f3f6d" || exit /b 1
 )
@@ -313,67 +313,67 @@ exit /b 1
 call :verify_hash "%PATCH_DIR%\fonts\NotoSansCJKkr-Regular.otf" "6bcb2a0703aa137e874fc2dffa85f6c21ba9a67fa329e81b8c801663af7e992a" || exit /b 1
 call :verify_hash "%PATCH_DIR%\fonts\NotoSansCJKkr-Regular.otf.LICENSE.txt" "6a73f9541c2de74158c0e7cf6b0a58ef774f5a780bf191f2d7ec9cc53efe2bf2" || exit /b 1
 call :verify_hash "%PATCH_DIR%\game_messages.csv" "4806127f6bfde49797320932c1b9b077d2eca047358277643008e88b21e6fc0f" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Calendar\SeasonofDeath_ch.png_" "295aa54b6f465942cd00d33a8dc74562c4c9e38aa920f49e133592805e812290" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Calendar\SeasonofRebirth_ch.png_" "bd1824723c15ad3b146f4f9c36477174ebdc374cb56b94d71099f5c0940e4f5e" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Calendar\SeasonoftheHarvest_ch.png_" "a4732148fc46cfb32e6516171c88d9a68ef44c248391a86f6aed7c19fdd126bd" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Calendar\SeasonoftheWitch_ch.png_" "7d5a8c4c4730a41f2965fdf5db747b5511647406529543a022e73e789ae18bb3" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\ALLPAD\ExtraControls_ALLPAD_ch.png_" "33e563716e50722badfcbdf08b310ce0b88253d59f6ebbcc7073a505a36adf1e" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\ALLPAD\Move_ALLPAD_ch.png_" "b841bc3090ce9cdd98e95830d508175b2edefe8777c14cc4ea969bd00fa36dac" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\ALLPAD\Turn in Place_ALLPAD_ch.png_" "afdb6d718fff8702bd5ae2826a3580bcd34c710150698b4309cdbe107f2c6e00" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PC\ExtraControls_PC_ch.png_" "db82b0008ae6cdae7d12e7ff0be64d4b744492001fc8bfc1f1dcde14bdd6d0fc" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PC\Interact_PC_ch.png_" "78a646152c5c1dcde59ca1a47e65a9f588b826642501f8e389147bdb4a0d3e19" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PC\Menu_PC_ch.png_" "0abda96e62078f5ef632c78053c9b742d584237a24947ac5be23e5ec81d983de" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PC\Move_PC_ch.png_" "8e26de8ba5f2d6991ea12c87acea11706dd97ce856f79e0348df82b04545d7ad" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PC\Sprint_PC_ch.png_" "533d38b30622f8144fe3a535d478fc56b9db0880c7e6677efc51a766a894c5a5" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PC\Turn in Place_PC_ch.png_" "e5fa9954bb714a205bac657f65714b4f181067c51b11262c0095219090ea3602" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PS\Interact_PS_ch.png_" "e01143c73b41a76d8b08b821e68e52a6fff59238b67eface257cf33372c88f90" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PS\Menu_PS_ch.png_" "4f897a11aa6d1dbd9701faf6cff153e62640277cad1b8541ca0916ce9e00fda5" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PS\Sprint_PS_ch.png_" "0b67623222607c3234db806db7f0b136785fea15e5491fe40024ebdf34a44d5a" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\SW\Interact_SW_ch.png_" "4542bc1aa598052874f6cbc14280cf042115ab430538fe8cd239a3dcc94578c7" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\SW\Menu_SW_ch.png_" "8daa4cf09d9f32a0264a26575ff6ee8729a5f09cb7f2e0e605ddac357f4433ee" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\SW\Sprint_SW_ch.png_" "cda7f4de31144b77066e1547bd8ecb994383ca0c84dfc049e90a8c7b63c0856d" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\XBOX\Interact_XBOX_ch.png_" "d1b1d33a0cc81418671c16a90f54cae8ef305c08dd2b27c70f71b6d7e5e7a07c" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\XBOX\Menu_XBOX_ch.png_" "cab25e29b2ea5b515e2f954dee5fb8f94cd1b307ca1bba2c28e66f5e8f386bbd" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\XBOX\Sprint_XBOX_ch.png_" "b1cc062765d208a082ce7d4c2a9c3fa5e2e22eeab11b1f39b39db64a5335507c" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\CustScene\are_ch.png_" "0e09a73b6a4b47f995db00c8f1fa52e0a3a02b09011724b13a4cacaf151276b3" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\CustScene\who_ch.png_" "0f99731d35f6034b999dd04c14b91b336f6d76c39791929280f918870e132a8f" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\CustScene\you_ch.png_" "1d96eaf7d6b5ad00cd8b0360c0eb884df7d3960509070be73ce31a42aece04af" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\LoadingFarm_ch.png_" "070267e6c30a48774a8a95422b7f2c938aa515c7c7f2e91da1b4bc857eada823" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\LoadingLarge_ch.png_" "5610b16cd2f2f9cfd3ba83ee6e6591e0e93e7f563ec01d04e928357986e6a327" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Luck_Lucky_ch.png_" "31858255811d756e16c821e5828396b373501d9037ef34db1e9ea69b246b38f2" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Luck_Neutral_ch.png_" "a71d10f5dd72e7d495311461927b253c9637d6e5ee21bb732bf2d3367d57549c" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Luck_Unlucky_ch.png_" "667a3137d3c657bde96214248ef075966d3324ecfa1ba238730229d55e3aab58" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Radio\3_ch.png_" "c735fef6392eb0275230758ababd686485845a7bf971561743e7a74b1c98ab0c" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Seasons\Banner0_ch.png_" "b19dc77d350fa8585d7c6589d4a38f5b3a695a0f043c7e860c9e15533df87199" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Seasons\Banner1_ch.png_" "3df8b868897b0e0e4cd44f2fe93a96aaa8de4dc7c2a8088b0edbebec57c57843" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Seasons\Banner2_ch.png_" "b7af1e67b49cc6b34e4701e3ea25dde634c1afae35460d9b112828d873d3ae07" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Seasons\Banner3_ch.png_" "3e1e1e1a7987f009da22578af38c13161eacbe46484405a803c6abb5c683b661" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Signs\watch1_ch.png_" "4a8d16fd2416dea0bf4eab9a18f131305c5bb2f7e09b71741aefcf838e219ece" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Signs\watch2_ch.png_" "7f57e27236b6e20f17af7b64b6c5454f9f44f7911081604df54d104865fa9b14" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Signs\watch3_ch.png_" "9f4671e754a55fbf1ddabaffc18848884630db1c15e5255344297049f270f1e9" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Signs\watch4_ch.png_" "9e4a20ca14fa2433a8dd4cb633d6090aee3f5561aa0bb6ca4c11cb9407916b37" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Tutorial Images\combat8_ch.png_" "1b6ba5a6c4338f86a2f595b1ce38a2c74731e5885b7e78ea922203c93f5a2d03" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Tutorial\combat1_ch.png_" "0ad587b29cd663ecfbb1b599772240897a1d2ba014966e2161de68c9410abd77" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Tutorial\combat7_ch.png_" "3fb8c06df0c232b5096dcbafcfbc642607da140f91f9d6bbad562387929aa8a6" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\Tutorial\combat8_ch.png_" "1b6ba5a6c4338f86a2f595b1ce38a2c74731e5885b7e78ea922203c93f5a2d03" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\UpdatingCrops_ch.png_" "48c129157bb553f7ff5ca49c3b4927172aef10ab24a7d41799596df825d83715" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\hweenDice\TREAT_ch.png_" "88b1e00b14476f60997d676fca8ab48c15d5aa7f35fb9069e39981ced8081b99" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\hweenDice\TRICK_ch.png_" "4871b837cd19be1ec0cc47c1375def195b06dd8c4db173ea45424c842abe04b5" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\map_ch.png_" "9e5d2bae5cf4540433568814533b9e9b3412f4cfcab8e170112eb37ec6c5909e" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\relationship bar\decrease_ch.png_" "64e08ffe74ef4e161ad11daf945e5704c68b23766f5c2117348ece4cbfec175f" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\pictures\relationship bar\increased_ch.png_" "b5c78e15dfd69e1fb3f3fc987f1e361a39d13f558a46325fca7fbfe2328a7ce2" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\system\GameOver_ch.png_" "4570719cf462d637716c1046b94e37942ba6fd497874303371b3e2fa4aa2bd19" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\titles2\Command_0_ch.png_" "8e0531eaac96a655b4071d78c80a6ef54f4dc378d65b49278b815147e194ca60" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\titles2\Command_1_ch.png_" "1d0ee720e7f2522bc7ac261bcb4387f8c28f5c69482fe22bacbb18de767cd39a" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\titles2\Command_2_ch.png_" "4a157a77eaf50b001c913b10eb47859af7279ed2ffb638c4988457cbc1e02497" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\titles2\Command_3_ch.png_" "41d2ac717209bd9f340fce8ab7d2decf1dd772b0ad30f1821319c42f4b6ba511" || exit /b 1
-call :verify_hash "%PATCH_DIR%\img\titles2\Command_6_ch.png_" "dd15321180210f0708093b4a381f937763fc56b5a131702389c4f22c68217dd9" || exit /b 1
-call :verify_hash "%PATCH_DIR%\js\plugins.js" "92959895f7434ce1b768e79812be23f2c74add61f126a443086f4c280d13e3b2" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Calendar\SeasonofDeath_ch.png_" "18594663c547b07e29789a771aa5c05558131eb384147619f88f8e779748baaf" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Calendar\SeasonofRebirth_ch.png_" "669100e84f57787492f2ebb86bad605bdf6cac4c8ee63c309837a909c73df5f3" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Calendar\SeasonoftheHarvest_ch.png_" "e37cf4ac741112b9b942bd4f8bf0a4ebe2683fbde489f642abbef6ab56b4bace" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Calendar\SeasonoftheWitch_ch.png_" "181ebee8d3e14231efd06d9d270cee68c560650ee440666d3283662ed48c50bb" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\ALLPAD\ExtraControls_ALLPAD_ch.png_" "b5a5fc4e28049dc5f119a3b26cacda8acb54c0ceee719dbda7e8e6927dd307b0" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\ALLPAD\Move_ALLPAD_ch.png_" "5c4ed6dfe52aa218a494798a40d88ead089fc657aa4e148b3739f5cc539a7bc8" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\ALLPAD\Turn in Place_ALLPAD_ch.png_" "f4bea9d0048fee411396724226899821d4a9393d382ed3fb9f116fc1c6b79cad" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PC\ExtraControls_PC_ch.png_" "45e703d8b99d5d2412d3f7782f332206eee79c0181672f6499e3a8827e5af5b0" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PC\Interact_PC_ch.png_" "4116133046b98f6e4e069ea7746a39f79bf67b79912122dd7bab622a16d6fad7" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PC\Menu_PC_ch.png_" "fdc76a2a2b0ae751fd04009ce9afd64eb6c25881577248ff718443603f34e636" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PC\Move_PC_ch.png_" "e2c84e1ce410ba721222fe4b252995a7d904e5053995b601cf9bc2b6a81912e3" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PC\Sprint_PC_ch.png_" "dcf67eba654ab912e2add9faf58b9d1c897554338c39de8e9c0f93cad2650104" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PC\Turn in Place_PC_ch.png_" "3aefad85ecd7aedaa527898302b659d01bbc48b37c30ac121a25480a97508792" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PS\Interact_PS_ch.png_" "a5de6c6a5472d92399ca86d71748cb40ee8f8f9fe9335cc9c90184a39dea7586" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PS\Menu_PS_ch.png_" "c9b6a48f64346aa55950eb7c7dec499556a37695821f6f3e21a687a38201dfb5" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\PS\Sprint_PS_ch.png_" "9cdd1b784d5c539e96392d906c6821a30c8b3ba4944634b22122cbc21a81c1fa" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\SW\Interact_SW_ch.png_" "deb7bebafc83e5f3f917e8b718a2b0e2d5e84dac00d09b12edf81a2c7cff99d8" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\SW\Menu_SW_ch.png_" "df91741e8c7d3802bb374b0b266b34b3a5c187a486d94b0694372c4bd60d3073" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\SW\Sprint_SW_ch.png_" "aab6da4571cba603a450c99e35ed333e71b7eec170038425ed440ea76fe654d1" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\XBOX\Interact_XBOX_ch.png_" "efd992c6ca99eb2ae84bf10f6cfebf81738775c6ef54fd655ef9f8094ce76e23" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\XBOX\Menu_XBOX_ch.png_" "0bc9c92c40c4e387f787c55a61ee67121e894c9c1ad98a4d0c3acec107564fde" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\ControlPrompts\XBOX\Sprint_XBOX_ch.png_" "a0a29eabda644e297a4afdcd4e0c209e17fce3588d0aef5de89a8c8655dfe588" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\CustScene\are_ch.png_" "a10ff278b51e117a7f5ef4b897168af6e44e9ddc38dc502225b842020cebbe1d" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\CustScene\who_ch.png_" "b24ec4cea448473d062e028ae883ee9ba3b812a1fcd48ffb277ba2215ffe7f62" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\CustScene\you_ch.png_" "9976485a3053a6d5d27acceca31f85b4b19bd205dc0e0dddca0503c1f8d84267" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\LoadingFarm_ch.png_" "e5b8b4c4639565899476a2b7ee05137fa0fabeb697534616a0ceb41fb54ebfda" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\LoadingLarge_ch.png_" "9a9be064eb2b90e816bca7baa0a1d88204d499c3dfab267c2f868d17ed44faa9" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Luck_Lucky_ch.png_" "f1c1ea87d06c8652415fc7b0faf55a474d3b077f0b590e2e46722d5c65e391de" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Luck_Neutral_ch.png_" "67791fcce9fececb44367490d447c939f3070f89720ee7ef45806ed777b5e9a5" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Luck_Unlucky_ch.png_" "2b7d2ce73dbeea08abb0d45d38d52a2a23ab8007d4a7be0ad04b3122fbd91f72" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Radio\3_ch.png_" "c56e1d45426e8a07e666b125d75cada65e33bf9c734469ff0023f37498c37740" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Seasons\Banner0_ch.png_" "219cf00c8566d9820c11624d6bb706255647654a73facba6d4f299bfc0ab7926" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Seasons\Banner1_ch.png_" "10456fb23890b4aa0f108e922adb52539d34dc38fce95c2f27c6e1f1896c8117" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Seasons\Banner2_ch.png_" "fd2cf12c77b47d2f20f7e5dfe450295d4850dd6ffbd9cb5e38a1236462cbda7d" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Seasons\Banner3_ch.png_" "e5244ec592e7f745194012b902d42a33bbc3c01f9ba6b6da2bdb38e73841d203" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Signs\watch1_ch.png_" "39f9639dc88690d436c47dceaa14f740143ecc974d88d7db7f8c994ff1ed9c00" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Signs\watch2_ch.png_" "0db95fc66a93d5072bd986bdf48fcf1a496955e64c73428afc051c67422f34d2" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Signs\watch3_ch.png_" "e3c67503df6e2cd4db1b1fb49d7e67c11c664bb7aeeca6b3e95b68c04df66a52" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Signs\watch4_ch.png_" "62dd6e5efea1019a3c3fe5d6cba75e447b6204d7b013b68abf591822b5c12b03" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Tutorial Images\combat8_ch.png_" "430698fc689a61328b04362585ab43692c8aaf315ff85fae7ae7c2244840076b" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Tutorial\combat1_ch.png_" "2a39082c00929a553f624748058e4dddf39da065242a349a8618287c724110f4" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Tutorial\combat7_ch.png_" "826aa62c93996933907556f241a3c54588cfbd8592aa21cf5ed8412306fadfe3" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\Tutorial\combat8_ch.png_" "430698fc689a61328b04362585ab43692c8aaf315ff85fae7ae7c2244840076b" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\UpdatingCrops_ch.png_" "bacb3e2461315d33a3aceabf41804b6bb573eab85799a7fc93ecd324391ab9a2" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\hweenDice\TREAT_ch.png_" "a00b0fced9d5e3b8bc73f7d5391d3c88c4e156638b13bde3e6f529cbe1ad2f42" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\hweenDice\TRICK_ch.png_" "5ed69aa92c2184c6d75157cc61886f5bdf7889ec46df7164e9ac2b3e7bcaef4c" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\map_ch.png_" "dbb989b2a031a9b66487147bf21f6bf1ba7ebd00aa40a0e91b142b5e0c42b415" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\relationship bar\decrease_ch.png_" "11e0883e55b844e5e1928dcc30f853a4c3211b7da0bd9c6de22066b35637f462" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\pictures\relationship bar\increased_ch.png_" "0b3692698b13ae8546768baf12e894ab6fd010723a621feac32ea3bafd0fbe44" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\system\GameOver_ch.png_" "8f8333bf666f4862f25bb28487e944905718f7ee7e2dc09d46319947581a3c66" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\titles2\Command_0_ch.png_" "60c2ddbdbccf47e91985eafe49cc78aedb4619363e16bd506bdbb32f59ef2c96" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\titles2\Command_1_ch.png_" "6e87f387070ef8f697f5e0e144b1ca2dd8437305cdfd93174f6fe44b942afe86" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\titles2\Command_2_ch.png_" "71df3a355f4b018979a18617ec0050fa47d8c93c57db02847b86b9a05bdf9c9c" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\titles2\Command_3_ch.png_" "14568bf03d37f3601d280f13484834ecc2993ce0a269d47663cffc3aa0c960fc" || exit /b 1
+call :verify_hash "%PATCH_DIR%\img\titles2\Command_6_ch.png_" "8f8ca37b4fdac801e3c089bd920a40488038cad5c65abc85b7f63699cff2fd07" || exit /b 1
+call :verify_hash "%PATCH_DIR%\js\plugins.js" "265d9f3dafa2b23f65762e373380631bbec57522c796138c3ab1da1fb1f84ada" || exit /b 1
 call :verify_hash "%PATCH_DIR%\js\plugins\DM_InventorySearch.js" "b6e0b41577f04dac72bd02648e89c969fce4bbb306120b7ca2e337970962753f" || exit /b 1
 call :verify_hash "%PATCH_DIR%\js\plugins\VirtualModLoader_UI.js" "af786d4e71e9faf89e36ef41232a55cbd65d76382f1692da5acc643d4b01f09e" || exit /b 1
 call :verify_hash "%PATCH_DIR%\js\plugins\WTE_KoreanSearchInput.js" "61eec3e2c9878e8797245e795ce8e369326dbfc26190ba054df2f5259a218878" || exit /b 1
 call :verify_hash "%PATCH_DIR%\js\plugins\WTE_OverburdenedDiscardFix.js" "e0916698bc4782fbe7d531a9daa9b3eca50c0109ad5bf1b7ebcfeb3cfd6661ba" || exit /b 1
-call :verify_hash "%PATCH_DIR%\manifest.json" "50c3f0c611699a69707f167dfb3946220538b55243a275c9dab13d4e5f897f67" || exit /b 1
+call :verify_hash "%PATCH_DIR%\manifest.json" "cf23eacd44082f5e17b858204f199aba3d55aa0b8b2113859febbbfc057868f7" || exit /b 1
 exit /b 0
 
 :record_hash
