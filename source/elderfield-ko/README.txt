@@ -1,13 +1,13 @@
-Welcome to Elderfield 한국어 패치 v1.0.4d-26476930-rc1
+Welcome to Elderfield 한국어 패치 v1.0.5-27122836-rc1
 
 지원 게임: Steam Windows판
-지원 Steam Build ID: 26476930
+지원 Steam Build ID: 27122836
 Steam App ID: 3195440
 
 아직 게임 전체 정상 동작이 확인되지 않은 시험 배포본입니다.
 다른 Steam Build에는 설치할 수 없으며 설치기가 원본 파일을 자동 검사합니다.
 
-rc1 변경: v1.0.4d · Steam Build 26476930에 맞춰 패치를 갱신했습니다.
+rc1 변경: v1.0.5(Build 27122836) 업데이트 대응: 신규 문구 2건 번역 및 이미지 55종·설치 파일 갱신
 창고 아이템 검색을 한글 IME로 입력하고 한글 아이템명으로
 검색할 수 있습니다. 검색창은 게임의 창 스킨을 그대로 사용합니다.
 (Windows 한글 IME 환경, 실기 확인 전 시험 기능)
